@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:free_n_fair/pages/cid_verification_page.dart';
+import 'package:free_n_fair/pages/upload_page.dart';
 import 'package:free_n_fair/services/api_service.dart';
 import 'package:provider/provider.dart';
 
@@ -19,7 +21,7 @@ class HomePage extends StatelessWidget {
                   await apiService.login('admin', 'hackathon');
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => UploadScreen()),
+                    MaterialPageRoute(builder: (_) => UploadPage()),
                   );
                 } catch (e) {
                   ScaffoldMessenger.of(
@@ -34,7 +36,7 @@ class HomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => CIDVerificationScreen()),
+                  MaterialPageRoute(builder: (_) => CidVerificationPage()),
                 );
               },
               child: Text('Verify with CID'),
